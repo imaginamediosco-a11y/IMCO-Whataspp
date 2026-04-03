@@ -1,0 +1,175 @@
+/* Contenedor principal de la página de ajustes para un poco de orden */
+.wrap.waleads-settings-wrap table.form-table {
+    margin-bottom: 25px;
+}
+
+/* --- Estilos para el botón de guardar flotante --- */
+.waleads-settings-wrap form .submit {
+    position: sticky;
+    bottom: 0;
+    padding: 10px 0;
+    margin: 20px 0 0 -20px; /* Compensa el padding del div.wrap de WordPress */
+    width: calc(100% + 20px); /* Ocupa todo el ancho */
+    background: #f0f0f1; /* Color de fondo del admin de WordPress */
+    border-top: 1px solid #c3c4c7;
+    z-index: 100;
+}
+
+/* --- Estilos para el Acordeón de Agentes --- */
+.agent-row { 
+    margin-bottom: 10px !important; 
+}
+.agent-header { 
+    background-color: #f6f7f7; 
+    padding: 10px 15px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    border: 1px solid #ccd0d4; 
+    border-radius: 4px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+.agent-row.is-open .agent-header { 
+    border-bottom-left-radius: 0; 
+    border-bottom-right-radius: 0; 
+}
+.agent-header .dashicons { 
+    transition: transform 0.2s ease-in-out; 
+}
+.agent-row.is-open .agent-header .dashicons { 
+    transform: rotate(-180deg); 
+}
+.agent-body { 
+    padding: 15px; 
+    border: 1px solid #ccd0d4; 
+    border-top: none; 
+    border-bottom-left-radius: 4px; 
+    border-bottom-right-radius: 4px; 
+    background: #fff; 
+    display: none; 
+}
+.agent-body::after { 
+    content: ""; 
+    clear: both; 
+    display: table; 
+}
+.agent-row .remove-agent-row { 
+    margin-top: 10px; 
+    float: right; 
+}
+.agent-row p:last-of-type { 
+    margin-bottom: 0; 
+}
+
+/* --- Estilos para la Sección de Apariencia Personalizada --- */
+.appearance-section-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 24px; 
+    background: #fff; 
+    padding: 20px; 
+    border: 1px solid #ccd0d4; 
+    border-radius: 4px; 
+    margin-top: 10px; 
+}
+.appearance-field-wrapper { 
+    display: flex; 
+    flex-direction: column; 
+}
+.appearance-field-wrapper strong { 
+    margin-bottom: 8px; 
+    font-size: 14px; 
+}
+.appearance-field-wrapper .description {
+    margin-top: 5px;
+}
+
+/* --- Estilos para Selector de Color Personalizado --- */
+.waleads-color-picker-container { 
+    display: flex; 
+    align-items: center; 
+}
+.waleads-color-swatch { 
+    width: 30px; 
+    height: 30px; 
+    border: 1px solid #ccd0d4; 
+    margin-left: 10px; 
+    border-radius: 4px; 
+}
+.wp-picker-container .wp-color-result.button { 
+    background-image: none !important; 
+    background-color: #f6f7f7 !important; 
+    color: #2c3338 !important; 
+    border: 1px solid #ccd0d4; 
+    box-shadow: 0 1px 0 #ccd0d4; 
+}
+.wp-picker-container .wp-color-result.button:hover { 
+    background-color: #f0f0f1 !important; 
+    border-color: #0a4b78; 
+    color: #0a4b78 !important; 
+}
+
+/* --- Estilos para Pestaña de Formulario --- */
+.question-row { 
+    display: flex; 
+    align-items: center; 
+    margin-bottom: 5px; 
+}
+.question-row input[type="text"] { 
+    flex-grow: 1; 
+    margin-right: 5px; 
+}
+.question-row .button-danger { 
+    padding: 0 8px !important; 
+    line-height: 26px !important; 
+    min-height: 28px !important; 
+}
+.waleads-settings-wrap table.waleads-fields-table {
+    margin-top: 1em;
+}
+.waleads-settings-wrap .waleads-fields-table .waleads-column-field {
+    width: 50%;
+}
+.waleads-settings-wrap .waleads-fields-table .waleads-column-toggle {
+    width: 25%;
+    text-align: center;
+}
+.waleads-settings-wrap .waleads-fields-table td.check-column {
+    text-align: center;
+}
+
+/* --- Estilos para la Tabla de Horarios --- */
+.waleads-settings-wrap table.waleads-schedule-table {
+    margin-top: 1em;
+}
+.waleads-settings-wrap .waleads-schedule-table .waleads-column-day {
+    width: 40%;
+}
+.waleads-settings-wrap .waleads-schedule-table .waleads-column-status,
+.waleads-settings-wrap .waleads-schedule-table .waleads-column-time {
+    width: 20%;
+    text-align: center;
+}
+.waleads-settings-wrap .waleads-schedule-table td.check-column {
+    text-align: center;
+}
+.waleads-settings-wrap .waleads-schedule-table input[type="time"] {
+    padding: 5px;
+}
+
+
+/* --- DISEÑO RESPONSIVO (MÓVIL) --- */
+@media screen and (max-width: 782px) {
+    .agent-body .regular-text { width: 100%; }
+    .agent-row .remove-agent-row { 
+        float: none; 
+        width: 100%; 
+        text-align: center; 
+        margin-top: 15px; 
+    }
+    .waleads-settings-wrap form .submit { 
+        margin: 20px 0 0 0; 
+        width: 100%; 
+    }
+}
